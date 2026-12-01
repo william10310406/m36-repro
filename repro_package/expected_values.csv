@@ -1,0 +1,134 @@
+id,step,key,item,expected,rule,tol,source,note
+S1-01,S1,s1.n_recordings_corridor,走廊錄製段數,15,eq,,學長程式 正式實驗/test_data.m:3-17（載入 15 段）,
+S1-02,S1,s1.n_recordings_sf736,會議室錄製段數,8,eq,,論文 p.83（新環境資料）；學長檔名 正式實驗/SF736_Rx1_bg_IQ_*.mat 共 8 個,論文沒有直接寫段數；段數取自學長檔案
+S1-03,S1,s1.iq_rows_all_112,每個 IQ 矩陣都是 112 列（56 格 × I、Q）,True,eq,,論文表 4.1 p.71（只用 FFT 後前 56 點）,
+S1-04,S1,s1.frames_corridor_total,走廊 15 段總幀數,14419,eq,,論文 p.78,
+S1-05,S1,s1.frames_combined_total,走廊＋會議室 23 段總幀數,20520,eq,,論文 p.83,
+S1-06,S1,s1.fig3_5_peak_0_5m,圖 3.5 峰值 0.5 m,34202,trunc,1,論文圖 3.5 p.62,論文數字是去掉小數的整數，所以允許 0 ≤ 實際−預期 < 1
+S1-07,S1,s1.fig3_5_peak_1m,圖 3.5 峰值 1 m,3455,trunc,1,論文圖 3.5 p.62,同上
+S1-08,S1,s1.fig3_5_peak_1_5m,圖 3.5 峰值 1.5 m,1127,trunc,1,論文圖 3.5 p.62,同上
+S1-09,S1,s1.fig3_5_peak_2m,圖 3.5 峰值 2 m,197,trunc,1,論文圖 3.5 p.62,同上
+S1-10,S1,s1.fig3_5_peak_2_5m,圖 3.5 峰值 2.5 m,117,trunc,1,論文圖 3.5 p.62,同上
+S1-11,S1,s1.fig3_5_peak_3m,圖 3.5 峰值 3 m,94,trunc,1,論文圖 3.5 p.62,同上
+S1-12,S1,s1.fig3_6_3_5m_max_mean_power,3.5 m 錄製平均功率最大值,100,lt,,論文 p.62 內文「功率已經剩餘不到 100」、圖 3.6 p.63,
+S1-13,S1,s1.fig3_2_raw_1m_frames,圖 3.2 用的 1 m 原始錄製幀數,1000,eq,,論文 p.60（「採集 1000 幀」）,已知不符：學長的 IQ資料/Rx1_IQ_1m.mat 是 1113 幀
+S2-01,S2,s2.n_recordings,重算的錄製段數,23,eq,,論文 p.78 與 p.83 的兩個資料集（15＋8 段）,
+S2-02,S2,s2.X_maxabsdiff_all,重算 X 與學長 X 的最大絕對差,1e-12,le,,學長輸出 正式實驗/X_*_R18G6_norm.mat 與 SF736_X_*_R18G6_norm.mat（23 檔）,
+S2-03,S2,s2.y_equal_count,重算 y 與學長 y 完全相同的段數,23,eq,,學長輸出 正式實驗/y_*_R18G6.mat 與 SF736_y_*_R18G6.mat（23 檔）,
+S2-04,S2,s2.python_copies_identical_count,Python 包裡的 X、y 副本與 MATLAB 包相同的段數,23,eq,,學長兩包同名的 X／y 檔,
+S2-05,S2,s2.corridor_total,走廊資料集樣本數,14419,eq,,論文 p.78,
+S2-06,S2,s2.corridor_train,走廊訓練集,11527,eq,,論文 p.78,
+S2-07,S2,s2.corridor_test,走廊測試集,2892,eq,,論文 p.78,
+S2-08,S2,s2.combined_total,合併資料集樣本數,20520,eq,,論文 p.83,
+S2-09,S2,s2.combined_train,合併訓練集,16404,eq,,論文 p.83,
+S2-10,S2,s2.combined_test,合併測試集,4116,eq,,論文 p.83,
+S2-11,S2,s2.person_frames_unlabelled,「人×幀」裡找不到峰、沒被標記的數量,,info,,無法確認,論文沒有提到；只記錄實際值
+S3-01,S3,s3.params,重訓 M36 的參數量,35976,eq,,學長模型 LSTM_norm_model36_epoch150.h5（count_params）,論文表 4.4 寫 36856；那是另一批 3 層模型的參數量（見 S6a 的 Param 欄）
+S3-02,S3,s3.n_train,訓練幀數,11527,eq,,論文 p.78,
+S3-03,S3,s3.n_test,測試幀數,2892,eq,,論文 p.78,
+S3-04,S3,s3.test_loss_pct,Test loss (%),0.81,abs,0.2,論文表 4.4 p.79（M36）,允許誤差＝先前 5 個種子重訓的標準差×2（report_m36_repro.md §3；不是論文給的）
+S3-05,S3,s3.PD_pct,PD (%)，門檻 0.5,94.27,abs,1.5,論文表 4.4 p.79（M36）,允許誤差同上（標準差 0.73）
+S3-06,S3,s3.PFA_pct,PFA (%)，門檻 0.5,0.09,abs,0.03,論文表 4.4 p.79（M36）,允許誤差同上（標準差 0.013）
+S3-07,S3,s3.PTA_pct,PTA (%)，門檻 0.5,89.49,abs,2.6,論文表 4.4 p.79（M36）,允許誤差同上（標準差 1.31）
+S3-08,S3,s3.loss_epoch1,第 1 個 epoch 的訓練 loss,0.34997,abs,0.03,學長輸出 training_loss.xlsx 第 1 筆（論文圖 4.8 p.79 的資料）,參考項：這個 xlsx 是 LSTM_norm.py 另一次 3 層模型的訓練紀錄，不是 M36 本身
+S3-09,S3,s3.loss_last,第 150 個 epoch 的訓練 loss,0.01312,abs,0.005,學長輸出 training_loss.xlsx 第 150 筆（論文圖 4.8 p.79）,參考項：同上
+S4-01,S4,s4.sizes_equal_test_data_m,每段取的測試幀數與 test_data.m 寫死的 15 個數相同,True,eq,,學長程式 正式實驗/test_data.m:40-42,
+S4-02,S4,s4.test_X_shape,走廊測試集 IQ 大小,"[112, 2892]",eq,,學長輸出 正式實驗/test_X.mat；論文 p.78（2892）,
+S4-03,S4,s4.test_X_equal,test_X 與學長的完全相同,True,eq,,學長輸出 正式實驗/test_X.mat,
+S4-04,S4,s4.test_label_equal,test_label 與學長的完全相同,True,eq,,學長輸出 正式實驗/test_label.mat,
+S4-05,S4,s4.test_X_corridor_sf736_shape,合併測試集 IQ 大小,"[112, 4116]",eq,,學長輸出 正式實驗/test_X_corridor_sf736.mat；論文 p.83（4116）,
+S4-06,S4,s4.test_X_corridor_sf736_equal,合併 test_X 與學長的完全相同,True,eq,,學長輸出 正式實驗/test_X_corridor_sf736.mat,
+S4-07,S4,s4.test_label_corridor_sf736_equal,合併 test_label 與學長的完全相同,True,eq,,學長輸出 正式實驗/test_label_corridor_sf736.mat,
+S5-01,S5,s5.corridor.CA.max_rel_err_raw,CA-CFAR 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/CACFAR_th_log.mat,學長的檔存成 single（約 7 位有效數字），所以 1e-6 以內算相同
+S5-02,S5,s5.corridor.GOCA.max_rel_err_raw,GOCA-CFAR 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/GOCACFAR_th_log.mat,同上
+S5-03,S5,s5.corridor.OS.max_rel_err_raw,OS-CFAR 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/OSCFAR_th_log.mat,同上
+S5-04,S5,s5.corridor.CA.max_rel_err_norm,正規化 CA 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/CACFAR_th_log_norm.mat,同上
+S5-05,S5,s5.corridor.GOCA.max_rel_err_norm,正規化 GOCA 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/GOCACFAR_th_log_norm.mat,同上
+S5-06,S5,s5.corridor.OS.max_rel_err_norm,正規化 OS 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/OSCFAR_th_log_norm.mat,同上
+S5-07,S5,s5.combined.CA.max_rel_err_raw,合併：CA 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/CACFAR_th_log_corridor_sf736.mat,同上
+S5-08,S5,s5.combined.GOCA.max_rel_err_raw,合併：GOCA 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/GOCACFAR_th_log_corridor_sf736.mat,同上
+S5-09,S5,s5.combined.OS.max_rel_err_raw,合併：OS 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/OSCFAR_th_log_corridor_sf736.mat,同上
+S5-10,S5,s5.combined.CA.max_rel_err_norm,合併：正規化 CA 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/CACFAR_th_log_corridor_sf736_norm.mat,同上
+S5-11,S5,s5.combined.GOCA.max_rel_err_norm,合併：正規化 GOCA 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/GOCACFAR_th_log_corridor_sf736_norm.mat,同上
+S5-12,S5,s5.combined.OS.max_rel_err_norm,合併：正規化 OS 門檻最大相對誤差,1e-6,le,,學長輸出 正式實驗/OSCFAR_th_log_corridor_sf736_norm.mat,同上
+S5-13,S5,s5.row57_all_equal,第 57 列（PFA 值）與學長的完全相同,True,eq,,學長輸出 正式實驗/*CFAR_th_log*.mat（6 個原始檔）,
+S5-14,S5,s5.corridor.CA.shape,走廊門檻檔大小（57 列 × 999 個 PFA × 2892 幀）,"[57, 2889108]",eq,,學長輸出 正式實驗/CACFAR_th_log.mat,
+S6-01,S6,s6a.TestLoss_pct_n_match,表 4.4 Test loss 相符的模型數（到小數 2 位）,36,eq,,論文表 4.4 p.78–79,
+S6-02,S6,s6a.PD_pct_n_match,表 4.4 PD 相符的模型數,36,eq,,論文表 4.4 p.78–79,
+S6-03,S6,s6a.PFA_pct_n_match,表 4.4 PFA 相符的模型數,36,eq,,論文表 4.4 p.78–79,
+S6-04,S6,s6a.PTA_pct_n_match,表 4.4 PTA 相符的模型數,36,eq,,論文表 4.4 p.78–79,
+S6-05,S6,s6a.params_n_match,表 4.4 Param 相符的模型數,36,eq,,論文表 4.4 p.78–79,已知不符：表 4.4 的 Param 與 LSTM 層數欄來自 6/14 另一批 LSTM_model{N}.h5（report_file_guide.md 3.2.3）
+S6-06,S6,s6b.thr0.5_PD_pct,M36 門檻 0.5 的 PD (%),94.27,abs,0.005,論文表 4.4 p.79；p.83 內文,論文到小數 2 位，允許 ±0.005（四捨五入誤差）
+S6-07,S6,s6b.thr0.5_PFA_pct,M36 門檻 0.5 的 PFA (%),0.09,abs,0.005,論文表 4.4 p.79；p.83 內文,同上
+S6-08,S6,s6b.thr0.5_PTA_pct,M36 門檻 0.5 的 PTA (%),89.49,abs,0.005,論文表 4.4 p.79；p.83 內文,同上
+S6-09,S6,s6b.sweep_thresholds_equal_xlsx,固定門檻掃描的 1000 個門檻與學長的相同,True,eq,,學長輸出 M36_PTA.xlsx（Thresholds 欄）,
+S6-10,S6,s6b.sweep_PTA_maxabsdiff_vs_M36_PTA_xlsx,固定門檻掃描 PTA 與學長的最大差,1e-3,le,,學長輸出 M36_PTA.xlsx（論文圖 4.14 p.82 的資料）,1e-3 約等於 3 幀；模型輸出在不同 CPU／TF 版本間有 1e-7 級的差，剛好落在門檻上的格子可能翻轉
+S6-11,S6,s6b.fixed_FPR_max_pct,M36 固定門檻（0.001–0.999）最高 PFA (%),5.65,abs,0.005,論文 p.80、p.82 內文,
+S6-12,S6,s6b.fixed_TPR_at_FPR_max_pct,上一列那個門檻（0.001）的 PD (%),96.23,abs,0.005,論文 p.80 內文（論文寫成「最低的偵測機率約為 96.23%」）,這一列用來說明 96.23 其實是 PFA 最高那一點的 PD
+S6-13,S6,s6b.fixed_TPR_min_pct,M36 固定門檻（0.001–0.999）最低 PD (%),96.23,abs,0.005,論文 p.80 內文,已知不符：門檻 0.999 時 PD 只有約 55.89%
+S6-14,S6,s6b.cfar_CA_TPR_maxabsdiff_vs_xlsx,M36＋正規化 CA-CFAR：TPR 與學長的最大差,1e-3,le,,學長輸出 results(CA).xlsx（論文圖 4.12 p.82 的資料）,同 S6-10 的說明
+S6-15,S6,s6b.cfar_CA_FPR_maxabsdiff_vs_xlsx,M36＋正規化 CA-CFAR：FPR 最大差,1e-3,le,,學長輸出 results(CA).xlsx,同上
+S6-16,S6,s6b.cfar_CA_PTA_maxabsdiff_vs_xlsx,M36＋正規化 CA-CFAR：PTA 最大差,1e-3,le,,學長輸出 results(CA).xlsx（論文圖 4.13 p.82 的資料）,同上
+S6-17,S6,s6b.cfar_GOCA_TPR_maxabsdiff_vs_xlsx,M36＋正規化 GOCA-CFAR：TPR 最大差,1e-3,le,,學長輸出 results(GOCA).xlsx,同上
+S6-18,S6,s6b.cfar_GOCA_FPR_maxabsdiff_vs_xlsx,M36＋正規化 GOCA-CFAR：FPR 最大差,1e-3,le,,學長輸出 results(GOCA).xlsx,同上
+S6-19,S6,s6b.cfar_GOCA_PTA_maxabsdiff_vs_xlsx,M36＋正規化 GOCA-CFAR：PTA 最大差,1e-3,le,,學長輸出 results(GOCA).xlsx,同上
+S6-20,S6,s6b.cfar_OS_TPR_maxabsdiff_vs_xlsx,M36＋正規化 OS-CFAR：TPR 最大差,1e-3,le,,學長輸出 results(OS).xlsx,同上
+S6-21,S6,s6b.cfar_OS_FPR_maxabsdiff_vs_xlsx,M36＋正規化 OS-CFAR：FPR 最大差,1e-3,le,,學長輸出 results(OS).xlsx,同上
+S6-22,S6,s6b.cfar_OS_PTA_maxabsdiff_vs_xlsx,M36＋正規化 OS-CFAR：PTA 最大差,1e-3,le,,學長輸出 results(OS).xlsx,同上
+S6-23,S6,s6b.cfar_OS_FPR_max_pct,M36 (OS-CFAR) 最高 PFA (%),33,abs,1,論文 p.80 內文（「約為 33%」）,論文寫「約」且只給到整數，允許 ±1（與 S6-26～S6-28 同一規則）
+S6-24,S6,s6b.cfar_OS_TPR_min_pct,M36 (OS-CFAR) 最低 PD (%),93,abs,1,論文 p.80 內文（「約為 93%」）,論文寫「約」且只給到整數，允許 ±1（與 S6-26～S6-28 同一規則）
+S6-25,S6,s6b.cfar_FPR_max_of_three_pct,M36 配三種正規化 CFAR 的最高 PFA (%),33,abs,1,論文 p.82 內文（圖 4.12）,論文只給到整數，允許 ±1（與 S6-23 同一規則）
+S6-26,S6,s6c.CA_PFA_max_pct,傳統 CA-CFAR 最高 PFA (%),60,abs,1,論文 p.80 內文（「約為 60%」）,論文寫「約」且只給到整數，允許 ±1
+S6-27,S6,s6c.GOCA_PFA_max_pct,傳統 GOCA-CFAR 最高 PFA (%),60,abs,1,論文 p.80 內文,同上
+S6-28,S6,s6c.OS_PFA_max_pct,傳統 OS-CFAR 最高 PFA (%),60,abs,1,論文 p.80 內文,同上
+S6-29,S6,s6c.CA_PD_min_pct,傳統 CA-CFAR 最低 PD (%),35..45,range,,論文 p.80 內文（「約為 35%至 45%」）,已知不符：預期 PFA 掃 0.001–0.999 時最低 PD 約 59.6%
+S6-30,S6,s6c.GOCA_PD_min_pct,傳統 GOCA-CFAR 最低 PD (%),35..45,range,,論文 p.80 內文,已知不符：約 55.0%
+S6-31,S6,s6c.OS_PD_min_pct,傳統 OS-CFAR 最低 PD (%),35..45,range,,論文 p.80 內文,已知不符：約 69.5%
+S6-32,S6,s6d.fig4_7a_TP,圖 4.7(a) OS-CFAR：TP,1,eq,,論文圖 4.7 p.77,用程式實際的保護格 0（Three_frame.m:149）
+S6-33,S6,s6d.fig4_7a_FP,圖 4.7(a) OS-CFAR：FP,1,eq,,論文圖 4.7 p.77,同上
+S6-34,S6,s6d.fig4_7a_FN,圖 4.7(a) OS-CFAR：FN,1,eq,,論文圖 4.7 p.77,同上
+S6-35,S6,s6d.fig4_7a_TN,圖 4.7(a) OS-CFAR：TN,53,eq,,論文圖 4.7 p.77,同上
+S6-36,S6,s6d.fig4_7b_TP,圖 4.7(b) 固定門檻：TP,2,eq,,論文圖 4.7 p.77,
+S6-37,S6,s6d.fig4_7b_FP,圖 4.7(b) 固定門檻：FP,0,eq,,論文圖 4.7 p.77,
+S6-38,S6,s6d.fig4_7b_FN,圖 4.7(b) 固定門檻：FN,0,eq,,論文圖 4.7 p.77,
+S6-39,S6,s6d.fig4_7b_TN,圖 4.7(b) 固定門檻：TN,54,eq,,論文圖 4.7 p.77,
+S6-40,S6,s6d.fig4_7c_TP,圖 4.7(c) 正規化 OS-CFAR：TP,2,eq,,論文圖 4.7 p.77,
+S6-41,S6,s6d.fig4_7c_FP,圖 4.7(c) 正規化 OS-CFAR：FP,0,eq,,論文圖 4.7 p.77,
+S6-42,S6,s6d.fig4_7c_FN,圖 4.7(c) 正規化 OS-CFAR：FN,0,eq,,論文圖 4.7 p.77,
+S6-43,S6,s6d.fig4_7c_TN,圖 4.7(c) 正規化 OS-CFAR：TN,54,eq,,論文圖 4.7 p.77,
+S6-44,S6,s6d.fig4_7a_guard6_FP,對照：(a) 改用論文寫的保護格 6 時的 FP,1,eq,,論文圖 4.7 p.77 與 p.77 內文（保護單元 6）,已知不符：保護格 6 會得到 FP 0，論文的圖其實是保護格 0 算的
+S7-01,S7,s7.float32_bytes,自己轉出的 Float32 .tflite 大小（bytes）,149372,eq,,論文表 5.1 p.88（149.37 kB）；學長 LSTM_norm_model36_epoch150.tflite,
+S7-02,S7,s7.selective_bytes,自己轉出的選擇性量化 .tflite 大小,51520,eq,,論文表 5.1 p.88（51.52 kB）；學長 …_selective_quantized_model.tflite,
+S7-03,S7,s7.int8_full_bytes,自己轉出的完整 Int8 .tflite 大小,46024,eq,,學長 LSTM_norm_model36_epoch150_quant.tflite（論文沒有報）,
+S7-04,S7,s7.debug_csv_rows,第一次量化除錯紀錄的列數,15,eq,,學長輸出 LSTM_norm_model36_epoch150.csv（15 列）,
+S7-05,S7,s7.select_csv_rows,排除可疑層後量化除錯紀錄的列數,13,eq,,學長輸出 LSTM_norm_model36_epoch150_select_quan.csv（13 列）,
+S7-06,S7,s7.suspected_layers,被排除在量化之外的層（rmse/scale > 0.7）,"[""tfl.unidirectional_sequence_lstm"", ""tfl.unidirectional_sequence_lstm1""]",eq,,學長輸出 LSTM_norm_model36_epoch150.csv（rmse/scale > 0.7 的兩列）,即兩層 LSTM 保持浮點
+S8-01,S8,s8.senior_float32.gt0.5_PD_pct,學長 Float32 .tflite：PD (%),93.8,abs,0.05,論文表 5.1 p.88；p.86 內文,論文到小數 1 位，允許 ±0.05
+S8-02,S8,s8.senior_float32.gt0.5_PFA_pct,學長 Float32 .tflite：PFA (%),0.09,abs,0.005,論文表 5.1 p.88,已知不符：實測 0.0802，四捨五入是 0.08
+S8-03,S8,s8.senior_float32.gt0.5_PTA_pct,學長 Float32 .tflite：PTA (%),88.8,abs,0.05,論文表 5.1 p.88,
+S8-04,S8,s8.senior_float32.bytes,學長 Float32 .tflite 大小,149372,eq,,論文表 5.1 p.88（149.37 kB）,
+S8-05,S8,s8.senior_selective.gt0.5_PD_pct,學長選擇性量化 .tflite：PD (%),93.42,abs,0.005,論文表 5.1 p.88；p.88 內文,先前報告（ERRATA.md E3、report_int8.md §3）說重現不出來，那是 Mac 版 TF 2.11、TF 2.17 直譯器或用 >= 的結果；在本 SOP 的環境（Linux、TF 2.11 直譯器、照原檔用 >）2026-11-17 驗收時相符
+S8-06,S8,s8.senior_selective.gt0.5_PFA_pct,學長選擇性量化 .tflite：PFA (%),0.09,abs,0.005,論文表 5.1 p.88,同 S8-05
+S8-07,S8,s8.senior_selective.gt0.5_PTA_pct,學長選擇性量化 .tflite：PTA (%),88.24,abs,0.005,論文表 5.1 p.88,同 S8-05
+S8-08,S8,s8.senior_selective.bytes,學長選擇性量化 .tflite 大小,51520,eq,,論文表 5.1 p.88（51.52 kB）,
+S8-09,S8,s8.ours_float32.gt0.5_PD_pct,自己轉的 Float32：PD (%),93.8,abs,0.05,論文表 5.1 p.88,
+S8-10,S8,s8.ours_float32.gt0.5_PFA_pct,自己轉的 Float32：PFA (%),0.09,abs,0.005,論文表 5.1 p.88,已知不符（同 S8-02）
+S8-11,S8,s8.ours_float32.gt0.5_PTA_pct,自己轉的 Float32：PTA (%),88.8,abs,0.05,論文表 5.1 p.88,
+S8-12,S8,s8.ours_selective.gt0.5_PD_pct,自己轉的選擇性量化：PD (%),93.42,abs,0.005,論文表 5.1 p.88,同 S8-05
+S8-13,S8,s8.ours_selective.gt0.5_PFA_pct,自己轉的選擇性量化：PFA (%),0.09,abs,0.005,論文表 5.1 p.88,同 S8-05
+S8-14,S8,s8.ours_selective.gt0.5_PTA_pct,自己轉的選擇性量化：PTA (%),88.24,abs,0.005,論文表 5.1 p.88,同 S8-05
+S8-15,S8,s8.float32.ours_vs_senior_maxabsdiff,自己轉的 Float32 與學長的輸出最大差,1e-5,le,,學長 LSTM_norm_model36_epoch150.tflite,
+S8-16,S8,s8.selective.ours_vs_senior_binary_gt0.5_equal_frac,自己轉的選擇性量化與學長的偵測結果相同比例,1,eq,,學長 …_selective_quantized_model.tflite,
+S8-17,S8,s8.c_file_identical_text,重新產生的 test_sample500_norm.c 與學長的逐字相同,True,eq,,學長輸出 test_sample500_norm.c,
+S8-18,S8,s8.senior_int8_full.gt0.5_PD_pct,學長完整 Int8 .tflite：PD (%),,info,,無法確認,論文沒有報這個檔；TF 2.11 的直譯器算 int8 LSTM 會出錯（report_int8.md §5），只記錄實際值
+S9-01,S9,s9.test_frames,合併測試集幀數,4116,eq,,論文 p.83,
+S9-02,S9,s9.thr0.5_PD_pct,合併模型 PD (%),92.04,abs,0.005,論文 p.83 內文,
+S9-03,S9,s9.thr0.5_PFA_pct,合併模型 PFA (%),0.14,abs,0.005,論文 p.83 內文,
+S9-04,S9,s9.thr0.5_PTA_pct,合併模型 PTA (%),83.72,abs,0.005,論文 p.83 內文,
+S9-05,S9,s9.sweep_PTA_maxabsdiff_vs_xlsx,合併模型固定門檻掃描 PTA 與學長的最大差,1e-3,le,,學長輸出 M36_SF736_corridor_total.xlsx,同 S6-10 的說明
+S9-06,S9,s9.sweep_TPR_maxabsdiff_vs_xlsx,合併模型固定門檻掃描 TPR 最大差,1e-3,le,,學長輸出 M36_SF736_corridor_total.xlsx,同上
+S9-07,S9,s9.sweep_FPR_maxabsdiff_vs_xlsx,合併模型固定門檻掃描 FPR 最大差,1e-3,le,,學長輸出 M36_SF736_corridor_total.xlsx,同上
+S9-08,S9,s9.cfar_CA_PTA_maxabsdiff_vs_xlsx,合併＋正規化 CA-CFAR：PTA 最大差,1e-3,le,,學長輸出 results(CA)_corridor_sf736.xlsx（論文沒有報）,同上
+S9-09,S9,s9.cfar_GOCA_PTA_maxabsdiff_vs_xlsx,合併＋正規化 GOCA-CFAR：PTA 最大差,1e-3,le,,學長輸出 results(GOCA)_corridor_sf736.xlsx（論文沒有報）,同上
+S9-10,S9,s9.cfar_OS_PTA_maxabsdiff_vs_xlsx,合併＋正規化 OS-CFAR：PTA 最大差,1e-3,le,,學長輸出 results(OS)_corridor_sf736.xlsx（論文沒有報）,同上
+S9-11,S9,s9.cross_env_PD_pct,SF736.py：走廊模型直接測會議室的 PD (%),,info,,無法確認,論文沒有報這組數字；只記錄實際值

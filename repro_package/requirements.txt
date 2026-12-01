@@ -1,0 +1,67 @@
+# 重現環境（2026-11-17 在 A100 容器上實際建立並跑完 S1–S9 的環境；由 `pip freeze --all` 產生，版本全部寫死）
+#
+# Python      : 3.10.22（CPython，uv 管理的版本：/root/.local/bin/python3.10）
+#               TensorFlow 2.11 只支援 Python 3.7–3.10；學長的 .h5 / SavedModel / .tflite 裡記錄的是 Keras／TF 2.11.0
+# TensorFlow  : tensorflow-cpu 2.11.0（is_cuda_build=False，全部在 CPU 上跑，不使用 GPU）
+# CUDA        : 主機有 NVIDIA A100 80GB PCIe（MIG 1g.20gb），驅動 570.211.01、CUDA 12.8（nvcc cuda_12.8.r12.8）；
+#               本環境的 TensorFlow 不是 CUDA 版，所以 CUDA 版本不影響結果
+# 作業系統    : Ubuntu 24.04.1 LTS，kernel 6.8.0-53-generic，x86_64
+#
+# 安裝（見 SOP.md 第 0 章）：python3.10 -m venv venv && venv/bin/pip install -r requirements.txt
+absl-py==2.5.1
+astunparse==1.6.3
+certifi==2026.10.23
+cffi==2.1.1
+charset-normalizer==3.5.2
+contourpy==1.3.2
+cryptography==50.0.2
+cycler==0.12.1
+et_xmlfile==2.0.0
+flatbuffers==25.12.19
+fonttools==4.65.0
+gast==0.4.0
+google-auth==2.62.2
+google-auth-oauthlib==0.4.6
+google-pasta==0.2.0
+grpcio==1.85.1
+h5py==3.16.0
+idna==3.20
+keras==2.11.0
+kiwisolver==1.5.1
+libclang==18.1.1
+Markdown==3.10.3
+MarkupSafe==3.0.4
+matplotlib==3.10.9
+numpy==1.23.5
+oauthlib==4.0.1
+openpyxl==3.1.5
+opt_einsum==3.4.0
+packaging==26.3
+pandas==2.0.3
+pillow==12.3.0
+pip==23.0.1
+protobuf==3.19.6
+pyasn1==0.6.5
+pyasn1_modules==0.4.2
+pycparser==3.11
+pyparsing==3.3.3
+python-dateutil==3.0.0
+pytz==2026.6
+requests==2.34.2
+requests-oauthlib==2.0.0
+scipy==1.11.4
+setuptools==79.0.1
+six==1.17.0
+tensorboard==2.11.2
+tensorboard-data-server==0.6.1
+tensorboard-plugin-wit==1.8.1
+tensorflow-cpu==2.11.0
+tensorflow-estimator==2.11.0
+tensorflow-io-gcs-filesystem==0.37.1
+termcolor==3.3.0
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+Werkzeug==3.1.9
+wheel==0.48.0
+wrapt==2.5.2

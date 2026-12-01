@@ -1,0 +1,11 @@
+# 資料不進 repo（從 Google Drive 下載）
+original/
+download/
+# 執行產生的東西
+out/
+logs/
+venv/
+*_已執行.ipynb
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

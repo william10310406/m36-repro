@@ -1,0 +1,5 @@
+# 資料在 Google Drive 的位置。每行：<檔案 ID>  <檔名>  <SHA-256>
+# 資料夾：https://drive.google.com/drive/folders/1R25q1qlhQG7bJDMQToW2Bmk2mVzra_hl
+# 檔案 ID 是分享連結 https://drive.google.com/file/d/<這一段>/view 中間那段。
+1AseHoQaNU1K4qWGx6aPlwy7JyeW21jy2  data_python.tar  5dd1e8cdb4008609956504de832a58f2c283cd426d1724b379a433f75f1ae7be
+1BXuR5X8Zy45_L7EfrjrHxxd1M4Ymh2e4  data_matlab.tar  b75e6402431fbe42a9b7a41db17e83bc8ed72fb07aab0317431263ca7667e265
