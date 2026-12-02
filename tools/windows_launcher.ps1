@@ -1,6 +1,5 @@
-﻿# 一鍵重現.bat（-Mode all）與 打開notebook.bat（-Mode lab）共用的 Windows 端：
+﻿# 一鍵重現.bat 呼叫的 Windows 端：
 # 檢查 WSL 的 Ubuntu → 沒裝就安裝（tools/install_wsl.ps1）→ 在 Ubuntu 裡執行對應的腳本
-param([ValidateSet('all', 'lab')][string]$Mode = 'all')
 $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $env:WSL_UTF8 = '1'      # 新版 WSL 改用 UTF-8 輸出；舊版不認得這個設定，下面也會去掉 \0
@@ -8,8 +7,7 @@ $Repo = Split-Path -Parent $PSScriptRoot
 
 function Line($t) { Write-Host ''; Write-Host ('=' * 70); Write-Host $t; Write-Host ('=' * 70) }
 
-if ($Mode -eq 'all') { Line '學長論文 M36 重現：自動執行整份 notebook（和在 Jupyter 按 Run All 相同）' }
-else { Line '學長論文 M36 重現：準備資料並打開 notebook' }
+Line '學長論文 M36 重現：自動執行整份 notebook'
 Write-Host "專案位置：$Repo"
 
 # 1. 找已安裝的 Ubuntu：優先 Ubuntu-24.04，其次 Ubuntu（新版 WSL 的「Ubuntu」就是最新的 LTS）
@@ -41,15 +39,10 @@ Write-Host "2. Ubuntu 裡的專案位置：$RepoWsl"
 if (-not $RepoWsl) { Line '找不到專案在 Ubuntu 裡的位置。把這個視窗截圖給負責人。'; exit 1 }
 
 # 3. 在 Ubuntu 裡執行；輸出直接顯示在這個視窗
-if ($Mode -eq 'all') {
-    Line '3. 開始執行（第一次要先下載約 7 GB 資料；全程至少半小時，視窗不要關）'
-    & wsl.exe -d $Distro -- bash "$RepoWsl/tools/run_all.sh"
-} else {
-    Line '3. 準備資料並打開 Jupyter（第一次要先下載約 7 GB 資料；跑 notebook 期間視窗不要關）'
-    & wsl.exe -d $Distro -- bash "$RepoWsl/repro_package/start.sh"
-}
+Line '3. 開始執行（第一次要先下載約 7 GB 資料；全程至少半小時，視窗不要關）'
+& wsl.exe -d $Distro -- bash "$RepoWsl/tools/run_all.sh"
 if ($LASTEXITCODE -ne 0) {
     Line "中斷了（結束碼 $LASTEXITCODE）。把這個視窗最後一段截圖給負責人。"
     exit $LASTEXITCODE
 }
-if ($Mode -eq 'all') { Line '完成。結果在 Ubuntu 的 ~/repro_check_auto/out/summary.md（檔案總管網址列輸入 \\wsl$ 可以找到）' }
+Line '完成。結果在 Ubuntu 的 ~/repro_check_auto/out/summary.md（檔案總管網址列輸入 \\wsl$ 可以找到）'

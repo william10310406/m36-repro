@@ -1,7 +1,7 @@
 #!/bin/bash
 # 由 一鍵重現.bat 在 WSL 的 Ubuntu 裡呼叫：準備環境與資料 → 照順序執行整份 notebook（和在 Jupyter 按 Run All 相同）。
 # 也可以在 Ubuntu 裡直接跑：bash tools/run_all.sh
-# 用自己的工作資料夾 ~/repro_check_auto，和 打開notebook.bat 的 ~/repro_check 分開；每次都清掉上次的輸出從頭跑。
+# 用自己的工作資料夾 ~/repro_check_auto；每次都清掉上次的輸出從頭跑。資料在 ~/repro_check/original，只下載一次。
 set -e
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 export WORK_DIR="$HOME/repro_check_auto"

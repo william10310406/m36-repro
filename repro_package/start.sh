@@ -1,7 +1,7 @@
 #!/bin/bash
 # 準備環境：裝 uv（沒有才裝）→ 資料沒有就從 Google Drive 下載到 ~/repro_check/original
 # → 把 repro_package 複製到工作資料夾 → 開 Jupyter Lab（NO_LAB=1 時不開，給 一鍵重現.bat 用）。
-# 工作資料夾：打開notebook.bat 用 ~/repro_check；一鍵重現.bat 用 ~/repro_check_auto（WORK_DIR）。
+# 工作資料夾：一鍵重現.bat 用 ~/repro_check_auto（WORK_DIR）；沒設 WORK_DIR 時用 ~/repro_check（想自己開 Jupyter 一格一格看時用）。
 # 兩邊的輸出（out/、logs/、venv/）分開，誰先跑都不影響另一邊；資料只放一份，auto 那邊用連結指過去。
 # 用法：bash <repo 資料夾>/repro_package/start.sh
 # 開了 Jupyter 之後，這個視窗在跑 notebook 的期間不要關。
