@@ -21,7 +21,8 @@
   133 項：在誤差內 121、不在誤差內 9、缺 0、只記錄 3
   結果：和已知的 9 個不符完全一樣，重現完成。
   ```
-- 結果檔：Ubuntu 裡的 `~/repro_check/out/summary.md`（檔案總管網址列輸入 `\\wsl$` 找得到）。另存一份已執行的 notebook：`~/repro_check/repro_package/重現教學_本機_CPU_已執行.ipynb`。
+- 結果檔：Ubuntu 裡的 `~/repro_check_auto/out/summary.md`（檔案總管網址列輸入 `\\wsl$` 找得到）。另存一份已執行的 notebook：`~/repro_check_auto/repro_package/重現教學_本機_CPU_已執行.ipynb`。
+- 每次雙擊都會清掉上次一鍵執行的結果，從頭跑一次（資料和 Python 環境保留，不會重新下載）。
 
 ## 用法二：在 Jupyter 一步一步看
 
@@ -29,7 +30,7 @@
 - 預期結果：瀏覽器打開 `重現教學_本機_CPU.ipynb`。沒打開就把視窗裡 `http://localhost:8888/...` 那行貼到瀏覽器。視窗不要關。
 - 執行：一格一格按 Shift+Enter，或 **Run → Run All Cells**。每格下面寫了預期結果。
 
-兩種用法執行的是同一份 notebook，結果相同。
+兩種用法執行的是同一份 notebook，結果相同。兩者用不同的工作資料夾（一鍵：`~/repro_check_auto`；notebook：`~/repro_check`），先跑哪一個都不影響另一個；資料只下載一次，兩邊共用。
 
 ## 出錯時
 

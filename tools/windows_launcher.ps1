@@ -52,4 +52,4 @@ if ($LASTEXITCODE -ne 0) {
     Line "中斷了（結束碼 $LASTEXITCODE）。把這個視窗最後一段截圖給負責人。"
     exit $LASTEXITCODE
 }
-if ($Mode -eq 'all') { Line '完成。結果在 Ubuntu 的 ~/repro_check/out/summary.md（檔案總管網址列輸入 \\wsl$ 可以找到）' }
+if ($Mode -eq 'all') { Line '完成。結果在 Ubuntu 的 ~/repro_check_auto/out/summary.md（檔案總管網址列輸入 \\wsl$ 可以找到）' }

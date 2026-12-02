@@ -1,11 +1,14 @@
 #!/bin/bash
-# 準備環境：裝 uv（沒有才裝）→ 把 repro_package 複製到 Ubuntu 家目錄 ~/repro_check → 資料沒有就從 Google Drive 下載
-# → 開 Jupyter Lab（NO_LAB=1 時不開，給 一鍵重現.bat 用）。
+# 準備環境：裝 uv（沒有才裝）→ 資料沒有就從 Google Drive 下載到 ~/repro_check/original
+# → 把 repro_package 複製到工作資料夾 → 開 Jupyter Lab（NO_LAB=1 時不開，給 一鍵重現.bat 用）。
+# 工作資料夾：打開notebook.bat 用 ~/repro_check；一鍵重現.bat 用 ~/repro_check_auto（WORK_DIR）。
+# 兩邊的輸出（out/、logs/、venv/）分開，誰先跑都不影響另一邊；資料只放一份，auto 那邊用連結指過去。
 # 用法：bash <repo 資料夾>/repro_package/start.sh
 # 開了 Jupyter 之後，這個視窗在跑 notebook 的期間不要關。
 set -e
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-DST="$HOME/repro_check"
+DATA="$HOME/repro_check"                  # 資料（original/）放這裡，只下載一次
+DST="${WORK_DIR:-$HOME/repro_check}"      # 這次的工作資料夾
 
 export PATH="$HOME/.local/bin:$PATH"
 if ! command -v uv >/dev/null; then
@@ -15,16 +18,19 @@ if ! command -v uv >/dev/null; then
 fi
 uv --version
 
-mkdir -p "$DST"
+mkdir -p "$DATA" "$DST"
+if [ -d "$DATA/original/python" ] && [ -d "$DATA/original/matlab" ]; then
+  echo "資料已在 $DATA/original"
+else
+  bash "$REPO/tools/get_data.sh" "$DATA" "$REPO/tools/data_sources.txt"
+fi
+if [ "$DST" != "$DATA" ]; then
+  ln -sfn "$DATA/original" "$DST/original"   # 不複製 7 GB，用連結
+fi
+
 if [ "$REPO" != "$DST" ]; then
   echo "== 複製 repro_package 到 $DST"
   cp -ru "$REPO/repro_package" "$DST/"
-fi
-
-if [ -d "$DST/original/python" ] && [ -d "$DST/original/matlab" ]; then
-  echo "資料已在 $DST/original"
-else
-  bash "$REPO/tools/get_data.sh" "$DST" "$REPO/tools/data_sources.txt"
 fi
 
 cd "$DST/repro_package"
