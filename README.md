@@ -4,6 +4,10 @@
 
 需要：Windows 10/11、網路、C 槽約 18 GB 可用空間。不需要顯卡，全程用 CPU。
 
+## 不想裝任何東西？用 Colab
+
+`colab/` 資料夾有三本 Google Colab 筆記本：用圖解釋 M36、跑消融實驗、逐支看懂並執行學長的 Python 與 MATLAB 程式。點開 [colab/README.md](colab/README.md) 裡的連結就能在瀏覽器裡跑，不用 Windows、不用安裝。
+
 ## 兩種跑法
 
 先在本頁右上 **Code → Download ZIP**，解壓縮到桌面。
