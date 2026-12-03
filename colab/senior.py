@@ -16,6 +16,12 @@ import sys
 import time
 from pathlib import Path
 
+try:  # 比較 .xlsx 結果要用；Colab 內建，其他環境沒有就自動裝
+    import openpyxl  # noqa: F401
+except ImportError:
+    if subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'openpyxl']).returncode:
+        subprocess.run(['uv', 'pip', 'install', '-q', '--python', sys.executable, 'openpyxl'])
+
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get('SENIOR_DIR', '/content/senior'))
 ORIG = ROOT / 'original'            # 解開的原始資料（不要在這裡跑）
