@@ -6,7 +6,7 @@
 
 ## 不想裝任何東西？用 Colab
 
-`colab/` 資料夾有四本 Google Colab 筆記本：用圖解釋 M36、消融實驗第 1 階段（和下面的 `消融實驗/` 同一份程式）、逐支看懂並執行學長的 Python 與 MATLAB 程式。點開 [colab/README.md](colab/README.md) 裡的連結就能在瀏覽器裡跑，不用 Windows、不用安裝。
+`colab/` 資料夾有五本 Google Colab 筆記本：用圖解釋 M36、消融實驗第 1 階段（精簡版和執行步驟版，都包含依錄製段和學長兩種切法）（和下面的 `消融實驗/` 同一份程式）、逐支看懂並執行學長的 Python 與 MATLAB 程式。點開 [colab/README.md](colab/README.md) 裡的連結就能在瀏覽器裡跑，不用 Windows、不用安裝。
 
 ## 兩種跑法
 
