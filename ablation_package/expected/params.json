@@ -1,0 +1,11 @@
+{
+ "base": 35976,
+ "B4_cellhead": 5671,
+ "B4b_cellhead174": 36051,
+ "B1a_tddense": 34246,
+ "B1b_rnn": 34446,
+ "B1c_gru": 35526,
+ "B1d_mlp": 4001,
+ "A1a_globalminmax": 35976,
+ "A1b_logstd": 35976
+}
