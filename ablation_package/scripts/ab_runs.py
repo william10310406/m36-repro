@@ -1,7 +1,7 @@
 """第 5、6 步的小工具。
   python ab_runs.py estimate --variants base --seeds 1 --workers 5   訓練前：用 A100 的實測時間粗估要多久
   python ab_runs.py compare  --variants base --seeds 1               訓練後：每個模型跑了幾輪、最好在第幾輪、驗證集 PD，和 A100 比對
-A100 的值在 ../expected/runs_A100.csv（A100：AMD EPYC 7352，每個模型 3 執行緒，同時 12 個；M36 基準是同時 3 個）。
+A100 的值在 ../expected/runs_A100.csv（第 1 階段）和 ../expected/phase2/runs_A100.csv（第 2 階段）（A100：AMD EPYC 7352，每個模型 3 執行緒，同時 12 個；M36 基準是同時 3 個）。
 同一種 CPU、同樣的執行緒數，三個數字都會完全相同；換一台電腦可能從某一輪開始分岔，這是正常的（第 8 步才看最後的結果在不在誤差內）。
 """
 import argparse
@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-EXP = HERE.parent / 'expected' / 'runs_A100.csv'
+EXPS = [HERE.parent / 'expected' / 'runs_A100.csv', HERE.parent / 'expected' / 'phase2' / 'runs_A100.csv']
 OUT_AB = Path(os.environ['OUT_AB'])
 
 ap = argparse.ArgumentParser()
@@ -34,7 +34,7 @@ def parse(s):
 
 
 V = a.variants.split(','); S = parse(a.seeds); F = parse(a.folds)
-ref = {(r['variant'], int(r['fold']), int(r['seed'])): r for r in csv.DictReader(open(EXP))}
+ref = {(r['variant'], int(r['fold']), int(r['seed'])): r for e in EXPS if e.exists() for r in csv.DictReader(open(e))}
 
 if a.what == 'estimate':
     tot = 0.0; longest = 0.0
