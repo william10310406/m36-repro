@@ -1,0 +1,7 @@
+kind,setting,corridor_PD_pct,corridor_PFA_pct,sf736_PD_pct
+CA,tuned,54.79,1.48,38.9
+CA,default_18_6,28.0,1.078,15.66
+GOCA,tuned,52.54,1.849,35.64
+GOCA,default_18_6,25.07,1.116,14.99
+OS,tuned,46.04,1.56,31.4
+OS,default_18_6,31.28,1.23,15.47
