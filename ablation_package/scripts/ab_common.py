@@ -84,6 +84,18 @@ def power_from_iq(name):
     return (np.sqrt(iq[0::2] ** 2 + iq[1::2] ** 2) ** 2).T
 
 
+def avg_frames(P, K):
+    """多幀平均（非同調積分）：每一幀換成「這一幀和前 K−1 幀」功率的平均，只看過去。
+    錄製開頭不到 K 幀的地方，用已經有的幀平均（不補 0，避免背景被壓低）。K=1 原樣傳回。"""
+    if K <= 1:
+        return P
+    cs = np.cumsum(P, axis=0)
+    out = np.empty_like(P, dtype=float)
+    out[:K] = cs[:K] / np.arange(1, min(K, len(P)) + 1)[:, None]
+    out[K:] = (cs[K:] - cs[:-K]) / K
+    return out
+
+
 def frame_minmax(P):
     """每幀 min-max（ft_port.find_target 第一行，向量化）。"""
     mn = P.min(1, keepdims=True); mx = P.max(1, keepdims=True)

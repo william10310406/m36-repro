@@ -8,7 +8,9 @@
 會議室 SF736（8 段全部幀，從沒訓練）：用 V 方式定好的設定和門檻；M36 另外列出「門檻＝測試集實際 PFA 1% 那一點」。
 資料：IQ（DATA_IQ）；特徵與標籤 = ab_common 從 IQ 重算（和學長 X/y .mat 逐位元相同）；M36 = 學長的 LSTM_norm_model36_epoch150.h5。
 網格和 ab_cfar_tune.py 相同（參考格 8–54、保護格 0–6、OS rank = ref×{0.5,0.625,0.75} 加上 18/6/14）。
-用法：python ab_origsplit_cfar.py --model <M36 .h5>     輸出：$OUT_AB/origsplit/
+用法：python ab_origsplit_cfar.py --model <M36 .h5> [--K 4]     輸出：$OUT_AB/origsplit/（--K 4：$OUT_AB/origsplit_K4/）
+--K：CFAR 的功率先做多幀平均（ab_common.avg_frames；整段錄製先平均再切 80/20，所以後 20% 開頭會用到前 80% 最後幾幀，
+     這是「只看過去」的正常做法）。M36 那一列不受影響。
 """
 import argparse
 import csv
@@ -26,8 +28,9 @@ C = A.C
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--model', required=True)
+ap.add_argument('--K', type=int, default=1)
 a = ap.parse_args()
-OUT = A.OUT_AB / 'origsplit'; OUT.mkdir(parents=True, exist_ok=True)
+OUT = A.OUT_AB / ('origsplit' if a.K == 1 else f'origsplit_K{a.K}'); OUT.mkdir(parents=True, exist_ok=True)
 X_ = 0.01
 REFS, GUARDS, QS = (8, 12, 18, 24, 32, 40, 48, 54), (0, 2, 4, 6), (0.5, 0.625, 0.75)
 
@@ -57,7 +60,7 @@ def gather(part):
     P, X, y, src = [], [], [], []
     for n, s in parts[part]:
         r = A.recording(n)
-        Pf = C.load_power(n)[s]                                  # CFAR 用的功率（和 ab_cfar_tune 相同）
+        Pf = A.avg_frames(C.load_power(n), a.K)[s]               # CFAR 用的功率（和 ab_cfar_tune 相同；--K 時先多幀平均）
         P.append(Pf); X.append(A.features(A.frame_minmax(r['P']), A.BASE_FEAT)[s].astype(np.float32))
         y.append(r['y_roi3'][s].astype(np.float32)); src += [n] * len(Pf)
     y = np.concatenate(y); src = np.array(src)
