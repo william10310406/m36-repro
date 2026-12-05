@@ -9,7 +9,7 @@
 #:   A1b  取 log 後，用訓練集的平均和標準差標準化
 #: 快速版 8×5 = 40 個模型，完整版 8×25 = 200 個。和上一步一樣會先印粗估時間；中途關掉，重跑會接著跑。
 source "$(dirname "$0")/ab_common.sh"
-header "消融實驗 第 6 步（共 8 步）：訓練 8 個變體"
+header "消融實驗 第 6 步（共 11 步）：訓練 8 個變體"
 need "$OUT_AB/check0.json" 4
 sync_ab
 pick_seeds; pick_workers

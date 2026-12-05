@@ -6,7 +6,7 @@
 #: 這一步和下一步最久，會先印出粗估的時間；中途關掉沒關係，重跑會從沒做完的模型接著跑。
 #: 每做完一個模型印一行「完成 base_f0_s1（xx 分）進度 1/5」。最後應該印出 ALL_DONE。
 source "$(dirname "$0")/ab_common.sh"
-header "消融實驗 第 5 步（共 8 步）：訓練基準模型 M36"
+header "消融實驗 第 5 步（共 11 步）：訓練基準模型 M36"
 need "$OUT_AB/check0.json" 4
 sync_ab
 pick_seeds; pick_workers

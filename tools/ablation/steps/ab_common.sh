@@ -23,7 +23,7 @@ pick_seeds() {
   elif [ -f "$OUT_AB/seeds.txt" ]; then SEEDS=$(cat "$OUT_AB/seeds.txt")
   else SEEDS=1; echo "$SEEDS" > "$OUT_AB/seeds.txt"; fi
   export SEEDS
-  if [ "$SEEDS" = 1 ]; then echo "種子：1（快速版，每個變體 5 個模型）"; else echo "種子：$SEEDS（完整版，每個變體 25 個模型）"; fi
+  if [ "$SEEDS" = 1 ]; then echo "種子：1（快速版）"; else echo "種子：$SEEDS（完整版）"; fi
 }
 
 # 同時跑幾個模型：每個 3 執行緒；CPU 執行緒數 ÷ 3，且每個模型留 2 GB 記憶體（A100 實測每個約 1 GB）。可用環境變數 WORKERS 指定。

@@ -6,7 +6,7 @@
 #:   3. 消融計畫的 20 個變體都建得出模型，印出參數量。
 #: 不訓練，只要幾分鐘。最後應該印出 ALL_OK。
 source "$(dirname "$0")/ab_common.sh"
-header "消融實驗 第 4 步（共 8 步）：檢查資料和程式"
+header "消融實驗 第 4 步（共 11 步）：檢查資料和程式"
 need "$PY" 3
 need "$DATA_IQ/Rx1_bg_IQ_1m.mat" 2
 sync_ab

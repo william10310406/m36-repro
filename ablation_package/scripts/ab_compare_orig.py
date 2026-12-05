@@ -87,7 +87,7 @@ if __name__ == '__main__':
     ap.add_argument('--ref', default=None)
     a = ap.parse_args()
     out = Path(a.out) if a.out else A.OUT_AB / 'origsplit'; out.mkdir(parents=True, exist_ok=True)
-    variants = [v for v in VARS if v in a.variants.split(',') or v == 'base']
+    variants = ['base'] + [v for v in a.variants.split(',') if v and v != 'base']   # 預設第 1 階段的 9 個；第 2 階段用 --variants 指定
     seeds = C.parse_list(a.seeds)
 
     if a.from_per_model:

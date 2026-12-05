@@ -1,8 +1,8 @@
 ﻿# 消融實驗/ 裡的 .bat 呼叫的 Windows 端（和 windows_launcher.ps1 相同，只差在跑的是 tools/ablation/run.sh，並且會先問要跑幾個種子）：
 # 檢查 WSL 的 Ubuntu → 沒裝就安裝（tools/install_wsl.ps1）→ 在 Ubuntu 裡執行對應的步驟
-#   -Step all   一鍵跑完（第 2～8 步依序跑）
+#   -Step all   一鍵跑完（第 2～11 步依序跑；9～11 是學長的切法）
 #   -Step 1     只確認／安裝 Ubuntu
-#   -Step 2～8  只跑那一步
+#   -Step 2～11 只跑那一步
 param([string]$Step = 'all')
 $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -11,7 +11,7 @@ $Repo = Split-Path -Parent $PSScriptRoot
 
 function Line($t) { Write-Host ''; Write-Host ('=' * 70); Write-Host $t; Write-Host ('=' * 70) }
 
-if ($Step -eq 'all') { Line 'M36 消融實驗第 1 階段：一鍵跑完第 1～8 步' } else { Line "M36 消融實驗第 1 階段：第 $Step 步" }
+if ($Step -eq 'all') { Line 'M36 消融實驗第 1 階段：一鍵跑完第 1～11 步' } else { Line "M36 消融實驗第 1 階段：第 $Step 步" }
 Write-Host "專案位置：$Repo"
 
 # 1. 找已安裝的 Ubuntu：優先 Ubuntu-24.04，其次 Ubuntu（新版 WSL 的「Ubuntu」就是最新的 LTS）
@@ -45,13 +45,13 @@ $RepoWsl = ((& wsl.exe -d $Distro -- wslpath -a ($Repo -replace '\\', '/')) -joi
 Write-Host "Ubuntu 裡的專案位置：$RepoWsl"
 if (-not $RepoWsl) { Line '找不到專案在 Ubuntu 裡的位置。把這個視窗截圖給負責人。'; exit 1 }
 
-# 要跑幾個種子（只有一鍵、第 5、6 步會訓練，才要問）
+# 要跑幾個種子（只有一鍵、第 5、6、10 步會訓練，才要問）
 $Seeds = ''
-if ($Step -in 'all', '5', '6') {
+if ($Step -in 'all', '5', '6', '10') {
     Line '要跑哪一個版本？'
-    Write-Host '  1 = 快速版：1 個種子，共 45 個模型。16 執行緒的桌機粗估 1～3 小時（以 A100 實測換算，研究室電腦還沒實測）。'
-    Write-Host '  5 = 完整版：5 個種子，共 225 個模型，和報告的表一樣。同樣的電腦粗估 5～15 小時，建議晚上跑。'
-    Write-Host '  第 5、6 步要選同一個版本；第 8 步會自動用你選的那個。'
+    Write-Host '  1 = 快速版：1 個種子。依錄製段 45 個模型＋學長切法 9 個。16 執行緒的桌機粗估 3～7 小時（以 A100 實測換算，研究室電腦還沒實測）。'
+    Write-Host '  5 = 完整版：5 個種子。依錄製段 225 個模型＋學長切法 45 個，和報告的表一樣。同樣的電腦粗估 13～30 小時，可以分幾個晚上跑（中途關掉會接著跑）。'
+    Write-Host '  第 5、6、10 步要選同一個版本；第 8、11 步會自動用你選的那個。'
     do { $ans = (Read-Host '輸入 1 或 5，按 Enter').Trim() } while ($ans -notin '1', '5')
     if ($ans -eq '1') { $Seeds = '1' } else { $Seeds = '1-5' }
 }
@@ -64,6 +64,6 @@ if ($LASTEXITCODE -ne 0) {
     Line "中斷了（結束碼 $LASTEXITCODE）。把這個視窗最後一段截圖給負責人。"
     exit $LASTEXITCODE
 }
-$next = @{ '2' = '3_建立Python環境.bat'; '3' = '4_檢查資料和程式.bat'; '4' = '5_訓練基準模型M36.bat'; '5' = '6_訓練8個變體.bat'; '6' = '7_CFAR調參.bat'; '7' = '8_彙整與對答案.bat' }
+$next = @{ '2' = '3_建立Python環境.bat'; '3' = '4_檢查資料和程式.bat'; '4' = '5_訓練基準模型M36.bat'; '5' = '6_訓練8個變體.bat'; '6' = '7_CFAR調參.bat'; '7' = '8_彙整與對答案.bat'; '8' = '9_學長切法_M36與CFAR.bat'; '9' = '10_學長切法_重訓9個設定.bat'; '10' = '11_學長切法_彙整與對答案.bat' }
 if ($next.ContainsKey($Step)) { Line "第 $Step 步完成。下一步雙擊 $($next[$Step])。" }
-else { Line '完成。結果在 Ubuntu 的 ~/repro_check/out_ablation/summary.md 和 compare/table_ablation.csv（檔案總管網址列輸入 \\wsl$ 可以找到）' }
+else { Line '完成。結果在 Ubuntu 的 ~/repro_check/out_ablation/：依錄製段 summary.md、compare/table_ablation.csv；學長切法 summary_origsplit.md、origsplit/（檔案總管網址列輸入 \\wsl$ 可以找到）' }

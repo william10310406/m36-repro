@@ -6,7 +6,7 @@
 #: 再原封不動套到考試的錄製段和會議室。（揭露：參考格的範圍是看了前兩輪「挑到邊界」之後才擴大的。）
 #: CFAR 沒有隨機性，所以數字應該和 A100 完全相同。A100 上約 2 分鐘。
 source "$(dirname "$0")/ab_common.sh"
-header "消融實驗 第 7 步（共 8 步）：CFAR 也在驗證集上挑參數"
+header "消融實驗 第 7 步（共 11 步）：CFAR 也在驗證集上挑參數"
 need "$OUT_AB/check0.json" 4
 sync_ab
 rm -rf "$OUT_AB/cfar_tune"

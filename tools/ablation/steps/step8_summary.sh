@@ -6,7 +6,7 @@
 #: 神經網路換一台電腦數字會有一點不同，所以有容許誤差；CFAR 應該完全相同。
 #: 最後檢查第 1 階段報告的 4 個結論在你的結果上是否仍然成立。
 source "$(dirname "$0")/ab_common.sh"
-header "消融實驗 第 8 步（共 8 步）：彙整與對答案"
+header "消融實驗 第 8 步（共 11 步）：彙整與對答案"
 need "$OUT_AB/cfar_tune/table_cfar_tuned.csv" 7
 sync_ab
 pick_seeds
