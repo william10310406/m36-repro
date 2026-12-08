@@ -4,6 +4,10 @@
 
 需要：Windows 10/11、網路、C 槽約 18 GB 可用空間。不需要顯卡，全程用 CPU。
 
+## 不想裝任何東西？用 Colab
+
+`colab/` 資料夾有五本 Google Colab 筆記本：用圖解釋 M36、消融實驗第 1 階段（精簡版和執行步驟版，都包含依錄製段和學長兩種切法）（和下面的 `消融實驗/` 同一份程式）、逐支看懂並執行學長的 Python 與 MATLAB 程式。點開 [colab/README.md](colab/README.md) 裡的連結就能在瀏覽器裡跑，不用 Windows、不用安裝。
+
 ## 兩種跑法
 
 先在本頁右上 **Code → Download ZIP**，解壓縮到桌面。
@@ -36,6 +40,12 @@
 ```
 9 項「不在誤差內」是已知的，原因見 `對照/說明.md`。結果表在 Ubuntu 的 `~/repro_check/out/summary.md`（檔案總管網址列輸入 `\\wsl$` 找得到）。
 
+## 消融實驗第 1 階段（另一組 .bat）
+
+`消融實驗/` 資料夾是另一件事：把 M36 的零件一次換掉一個（LSTM、Flatten、每幀縮放），再讓傳統 CFAR 也調參數，看效能怎麼變；第 1～8 步用依錄製段切法，第 9～11 步用學長的切法（每段錄製前 80% 訓練、後 20% 測試）。用法和上面相同：雙擊 `消融實驗/一鍵跑完.bat`，或照號碼雙擊 `消融實驗/分步執行/` 裡的 11 個檔。第 1～3 步和上面共用（已經跑過 M36 重現的電腦會很快跑完）。
+
+雙擊後會先問要跑**快速版**（1 個種子，54 個模型）還是**完整版**（5 個種子，270 個模型）。要訓練很多模型，會跑好幾個小時；中途關掉，再雙擊會接著跑。每一步在做什麼、正常會看到什麼、要跑多久，見 [消融實驗/消融實驗執行步驟.md](消融實驗/消融實驗執行步驟.md)。
+
 ## 出錯或看不懂輸出時
 
 先看 `對照/說明.md`：每一步應該看到什麼、常見問題，以及一份完整的正常執行紀錄可以逐行對照。對照後還是不行，把視窗最後一段截圖給負責人。
@@ -47,5 +57,7 @@
 - `tools/`：其他 Windows 端與 Ubuntu 端的腳本；`.bat` 由 `tools/make_bat.py` 產生
 - `repro_package/scripts/`：S1–S9 的程式；`expected_values.csv`：133 項預期值與出處
 - `tools/data_sources.txt`：資料在 Google Drive 的位置與 SHA-256
+- `消融實驗/`、`tools/ablation/`、`tools/ablation_launcher.ps1`：消融實驗的 .bat、Ubuntu 端腳本、Windows 端；`.bat` 由 `tools/make_bat_ablation.py` 產生
+- `ablation_package/scripts/`：消融實驗的程式；`ablation_package/expected/`：A100 上的結果（對照用）
 - 環境版本固定：Python 3.10、tensorflow-cpu 2.11.0（`repro_package/requirements.txt`）
 - 範圍是 SOP 的 S1–S9。S0（雷達韌體）、S10（MCU 部署）沒有檔案，無法重現。

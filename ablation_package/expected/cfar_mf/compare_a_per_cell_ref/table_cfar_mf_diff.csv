@@ -1,0 +1,16 @@
+comparison,A,B,diff_pp,CI95_lo,CI95_hi
+CA-CFAR：4 幀 − 1 幀（多幀平均對 CFAR 的幫助）,CA-CFAR 4 幀,CA-CFAR 1 幀,-2.87,-5.82,-0.62
+CA-CFAR：8 幀 − 1 幀（多幀平均對 CFAR 的幫助）,CA-CFAR 8 幀,CA-CFAR 1 幀,-2.09,-7.46,1.39
+GOCA-CFAR：4 幀 − 1 幀（多幀平均對 CFAR 的幫助）,GOCA-CFAR 4 幀,GOCA-CFAR 1 幀,-1.86,-4.27,0.38
+GOCA-CFAR：8 幀 − 1 幀（多幀平均對 CFAR 的幫助）,GOCA-CFAR 8 幀,GOCA-CFAR 1 幀,-2.73,-9.0,1.69
+OS-CFAR：4 幀 − 1 幀（多幀平均對 CFAR 的幫助）,OS-CFAR 4 幀,OS-CFAR 1 幀,-2.15,-5.89,1.29
+OS-CFAR：8 幀 − 1 幀（多幀平均對 CFAR 的幫助）,OS-CFAR 8 幀,OS-CFAR 1 幀,2.73,-1.81,7.11
+LSTM：4 幀 − 1 幀（B2 的結果，重抽樣同上）,LSTM 4 幀（B2_K4）,M36（LSTM，1 幀）,1.97,-0.32,4.41
+LSTM 4 幀 − CA-CFAR 4 幀（同樣看 4 幀）,LSTM 4 幀（B2_K4）,CA-CFAR 4 幀,2.3,-13.7,14.96
+LSTM 4 幀 − GOCA-CFAR 4 幀（同樣看 4 幀）,LSTM 4 幀（B2_K4）,GOCA-CFAR 4 幀,2.9,-14.1,16.7
+LSTM 4 幀 − OS-CFAR 4 幀（同樣看 4 幀）,LSTM 4 幀（B2_K4）,OS-CFAR 4 幀,15.15,-3.85,32.67
+LSTM：8 幀 − 1 幀（B2 的結果，重抽樣同上）,LSTM 8 幀（B2_K8）,M36（LSTM，1 幀）,3.32,1.14,5.29
+LSTM 8 幀 − CA-CFAR 8 幀（同樣看 8 幀）,LSTM 8 幀（B2_K8）,CA-CFAR 8 幀,2.87,-11.81,15.13
+LSTM 8 幀 − GOCA-CFAR 8 幀（同樣看 8 幀）,LSTM 8 幀（B2_K8）,GOCA-CFAR 8 幀,5.12,-11.09,18.42
+LSTM 8 幀 − OS-CFAR 8 幀（同樣看 8 幀）,LSTM 8 幀（B2_K8）,OS-CFAR 8 幀,11.62,-7.35,31.42
+M36 − CA-CFAR 1 幀（第 1 階段的比較）,M36（LSTM，1 幀）,CA-CFAR 1 幀,-2.54,-18.71,9.82
