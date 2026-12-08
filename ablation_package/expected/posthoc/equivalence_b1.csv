@@ -1,0 +1,7 @@
+rule,variant,diff_pp,CI90_lo,CI90_hi,CI95_lo,CI95_hi,smallest_margin_pp,within_1pp,within_2pp,within_3pp,n_boot
+a_per_cell,B1a_tddense,-0.28,-1.83,1.2,-2.12,1.47,1.83,False,True,True,10000
+a_per_cell,B1b_rnn,-0.64,-2.38,1.05,-2.71,1.33,2.38,False,False,True,10000
+a_per_cell,B1c_gru,0.7,-0.26,1.67,-0.4,1.86,1.67,False,True,True,10000
+c_merge_tol2,B1a_tddense,-0.42,-2.08,1.06,-2.43,1.34,2.08,False,False,True,10000
+c_merge_tol2,B1b_rnn,-0.56,-2.36,1.18,-2.7,1.5,2.36,False,False,True,10000
+c_merge_tol2,B1c_gru,0.59,-0.62,1.73,-0.85,1.92,1.73,False,True,True,10000

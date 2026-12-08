@@ -1,0 +1,70 @@
+{
+ "stage": "B",
+ "variant": "base",
+ "variant_cfg": {
+  "feat": {
+   "W": 18,
+   "G": 6,
+   "norm": "frame",
+   "label": "roi3",
+   "K": 1
+  },
+  "arch": {
+   "rec": "lstm",
+   "head": "flatten",
+   "bn": true,
+   "tanh": true,
+   "head_units": 50
+  },
+  "note": "M36 原樣（特徵從 IQ 重算）；必須和 11/29 相同"
+ },
+ "norm_stats": null,
+ "fold": 0,
+ "seed": 1,
+ "pos_weight": 1.0,
+ "epochs_max": 150,
+ "patience": 20,
+ "epochs_run": 71,
+ "best_epoch": 51,
+ "best_val_pd1": 0.6202221803803427,
+ "early_stop_monitor": "val_pd1 (PD @ actual PFA 1%, rule a, validation set, original labels)",
+ "train_seconds": 890.5,
+ "threads": 3,
+ "params": 35976,
+ "n_features": 19,
+ "train_positive_cell_fraction": 0.02544308640062809,
+ "recordings": {
+  "train": [
+   "1_5m",
+   "1m_2_13m",
+   "1_3m_1_7m_2_28m",
+   "2m",
+   "1m_2_95m",
+   "no_one",
+   "2_5m",
+   "3m",
+   "1_3m_1_7m"
+  ],
+  "val": [
+   "1m",
+   "1_5m_2_3m",
+   "1_32m_2_4m_2_8m"
+  ],
+  "test": [
+   "0_5m",
+   "1m_1_9m",
+   "0_85m_1_45m_2_32m"
+  ]
+ },
+ "frames": {
+  "train": 8818,
+  "val": 2790,
+  "test": 2811,
+  "sf736": 6101
+ },
+ "env": {
+  "python": "3.10.22",
+  "platform": "Linux-6.8.0-53-generic-x86_64-with-glibc2.39",
+  "tensorflow": "2.11.0"
+ }
+}

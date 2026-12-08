@@ -1,0 +1,5 @@
+rule,test_frames,U_PD_pct,U_PD_sd,U_PFA_pct,S_PD_pct,S_PD_sd,S_PFA_pct,diff_pp,seeds_better,diff_CI95_lo,diff_CI95_hi,p_boot,U_SF736_PD_pct,S_SF736_PD_pct
+a_per_cell,test_tail,53.04,2.27,1.357,92.39,1.01,0.472,39.35,5/5,27.82,50.47,0.0,32.01,33.39
+a_per_cell,test_full,54.34,2.59,1.372,93.82,1.07,0.399,39.47,5/5,27.82,50.79,0.0,32.01,33.39
+c_merge_tol2,test_tail,57.6,2.32,1.289,95.94,0.51,0.287,38.34,5/5,26.66,49.58,0.0,39.71,41.1
+c_merge_tol2,test_full,59.01,2.41,1.295,96.61,0.55,0.24,37.6,5/5,25.85,48.82,0.0,39.71,41.1
